@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="obsidian" data-scheme="dark" data-grain="on">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mRnQ5MQY+35aROZXI7cKPSetU2LXX7mnt4OMqm2edb4=' 'sha256-kDcN2aeNaOmhA+rzr5oF0dwPjFVlr/QAUMX9hIz7ojU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data: https:; media-src 'self' blob: https:; connect-src 'self' blob: https: wss:; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'self'">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OYE — Messaging With Boundaries</title>
+  <meta name="description" content="OYE — Receiver-first, distraction-free daily messenger." />
+  <meta name="theme-color" content="#12100E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./assets/logo/oye-favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/logo/oye-icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Zero-FOUC Theme Boot -->
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('oye_v1_prefs') || '{}');
+        var root = document.documentElement;
+        if (saved.palette) root.setAttribute('data-palette', saved.palette);
+        if (saved.scheme) root.setAttribute('data-scheme', saved.scheme);
+        if (saved.grain === false) root.setAttribute('data-grain', 'off');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+</head>
+<body>
+  <div id="film-grain" aria-hidden="true"></div>
+
+  <!-- Opening Animated Splash Loader -->
+  <div id="splash-root"></div>
+
+  <!-- Protocol guard if opened via file:// -->
+  <div id="protocol-banner" class="protocol-banner" hidden>
+    <strong>HTTP Server Required:</strong>
+    Run <code>npm run dev</code> or <code>python -m http.server 5173</code> inside the project folder and open <code>http://localhost:5173</code>.
+  </div>
+
+  <!-- Public Auth / Maintenance / Setup Gate -->
+  <div id="auth-root"></div>
+
+  <!-- Public Messenger Workspace -->
+  <div id="app" class="oye-shell" hidden>
+    <header id="topbar-root" class="topbar"></header>
+    <main id="workspace-root" class="workspace">
+      <aside id="sidebar-root" class="sidebar" aria-label="Conversations"></aside>
+      <section id="main-stage" class="main-stage" aria-label="Active Conversation"></section>
+    </main>
+    <nav id="dock-root" class="floating-dock" aria-label="Primary Navigation"></nav>
+  </div>
+
+  <!-- Driving High-Contrast Overlay -->
+  <div id="driving-overlay-root"></div>
+
+  <!-- Modals Layer -->
+  <div id="modal-root"></div>
+
+  <!-- Quiet Toast / OYE Latch Alert Layer -->
+  <div id="toast-root" class="toast-stack" aria-live="polite"></div>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('protocol-banner').hidden = false;
+    }
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

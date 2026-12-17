@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+!.server.env.example
+.server.env
+node_modules/
+supabase/.temp/
+*.keystore
+*.jks
+*.pem
+google-services.json
+local.properties

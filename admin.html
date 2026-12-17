@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="obsidian" data-scheme="dark" data-grain="on">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mRnQ5MQY+35aROZXI7cKPSetU2LXX7mnt4OMqm2edb4=' 'sha256-kDcN2aeNaOmhA+rzr5oF0dwPjFVlr/QAUMX9hIz7ojU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' blob: data: https:; media-src 'self' blob: https:; connect-src 'self' blob: https: wss:; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'self'">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OYE Admin Console — Site & Integrations</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="./assets/logo/oye-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('oye_v1_prefs') || '{}');
+        var root = document.documentElement;
+        if (saved.palette) root.setAttribute('data-palette', saved.palette);
+        if (saved.scheme) root.setAttribute('data-scheme', saved.scheme);
+        if (saved.grain === false) root.setAttribute('data-grain', 'off');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+  <link rel="stylesheet" href="./styles/admin.css" />
+</head>
+<body class="admin-body">
+  <div id="film-grain" aria-hidden="true"></div>
+
+  <div id="protocol-banner" class="protocol-banner" hidden>
+    <strong>HTTP Server Required:</strong>
+    Run <code>npm run dev</code> or <code>python -m http.server 5173</code> inside the project folder and open <code>http://localhost:5173/admin.html</code>.
+  </div>
+
+  <div id="admin-root" class="admin-root"></div>
+  <div id="admin-toast-root" class="toast-stack" aria-live="polite"></div>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('protocol-banner').hidden = false;
+    }
+  </script>
+  <script type="module" src="./src/admin/adminMain.js"></script>
+</body>
+</html>

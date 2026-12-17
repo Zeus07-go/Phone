@@ -1,0 +1,36 @@
+{
+  "name": "oye-messenger",
+  "version": "1.2.2",
+  "private": true,
+  "description": "OYE web messenger staging distribution",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:www && python -m http.server 5173 --bind 127.0.0.1 --directory www",
+    "start": "npm run dev",
+    "build:www": "node scripts/sync-www.mjs",
+    "test": "npm run build:www && node --test tests/*.test.mjs",
+    "test:browser": "npm run build:www && node tests/browser.mjs",
+    "admin": "node scripts/sync-www.mjs --admin && python -m http.server 5173 --bind 127.0.0.1 --directory www",
+    "configure": "node --env-file=.env scripts/configure.mjs",
+    "check:config": "node scripts/configure.mjs --check"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/app": "7.1.2",
+    "@capacitor/core": "7.6.11",
+    "@capacitor/haptics": "7.0.5",
+    "@capacitor/push-notifications": "7.0.7",
+    "@electric-sql/pglite": "0.6.3",
+    "@supabase/supabase-js": "2.120.1",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "jsqr": "1.4.0",
+    "libphonenumber-js": "1.13.19",
+    "livekit-client": "2.26.3",
+    "openpgp": "6.3.3",
+    "playwright-core": "1.66.0",
+    "prettier": "3.10.3",
+    "qrcode": "1.5.4",
+    "tus-js-client": "4.3.1"
+  }
+}
